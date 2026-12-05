@@ -1,7 +1,7 @@
 {
   "name": "dopamine-fluid",
   "version": "0.10.0",
-  "description": "Dopamine Fluid — generate fluid CSS and grid layouts from class names",
+  "description": "Fluid-first utility CSS for layout, spacing and typography. Write the pixel values from your design in class names, ship rem and clamp(). Compiles only the classes you use.",
   "main": "lib/runner.js",
   "files": [
     "bin",
@@ -43,7 +43,18 @@
     "grid",
     "typography",
     "dopamine",
-    "sass"
+    "sass",
+    "utility-css",
+    "utility-classes",
+    "atomic-css",
+    "responsive",
+    "fluid-typography",
+    "rem",
+    "cli",
+    "twig",
+    "drupal",
+    "ai",
+    "llm"
   ],
   "license": "MIT",
   "author": {
@@ -54,7 +65,7 @@
     "type": "git",
     "url": "git+https://github.com/panfotis/dopamine-fluid-css.git"
   },
-  "homepage": "https://github.com/panfotis/dopamine-fluid-css#readme",
+  "homepage": "https://panfotis.github.io/dopamine-fluid-css/",
   "bugs": {
     "url": "https://github.com/panfotis/dopamine-fluid-css/issues"
   },
