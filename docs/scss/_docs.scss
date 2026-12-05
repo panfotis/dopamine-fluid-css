@@ -11,11 +11,35 @@ $lavender: #c4b5fd;
 $lime: #bef264;
 $dark: #0f0f0f;
 
+$paper: #f4f4f2;
+$muted: rgba($dark, 0.7);
+$on-dark: rgba(#fff, 0.7);
+$on-dark-line: rgba(#fff, 0.2);
+
+// Fonts — Inter, self-hosted (SIL OFL 1.1, see docs/fonts/OFL.txt)
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+$font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
 // Base — font family and smoothing (no class for these)
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: $font-sans;
   -webkit-font-smoothing: antialiased;
 }
+
+code, pre, .mono {
+  font-family: $font-mono;
+}
+
+// Anchored sections clear the sticky nav
+[id] { scroll-margin-top: 4rem; }
 
 // Code
 code {
@@ -71,7 +95,15 @@ a {
   }
 
   .docs-nav__github {
-    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.4rem;
+    background: $yellow;
+    border-color: $yellow;
+    color: $dark;
+    &:hover { color: $dark; border-color: #fff; }
+    svg { width: 14px; height: 14px; fill: currentColor; }
   }
 
   .docs-nav__brand {
@@ -121,6 +153,11 @@ a {
       padding: 0;
       background: none;
     }
+
+    .docs-nav__github {
+      align-self: center;
+      margin-left: 0.35rem;
+    }
   }
 }
 
@@ -151,6 +188,12 @@ a {
   th { text-align: left; }
   th, td { border-bottom: 1px solid #e0e0e0; }
   tr:last-child td { border-bottom: none; }
+
+  // Wide reference tables scroll inside themselves on phones
+  @media (max-width: 767px) {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 // Hero — cycling background colors
@@ -166,7 +209,8 @@ a {
 }
 
 // Section headings — uppercase, border
-.docs-content section > h2 {
+.docs-content section h2 {
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   border-bottom: 3px solid $dark;
@@ -266,7 +310,200 @@ a {
   &::after { color: #fff; }
 }
 
-// Footer
+// Footer (sample.html keeps the plain bordered one)
 footer {
   border-top: 3px solid $dark;
+}
+
+.docs-footer {
+  background: $dark;
+  color: #fff;
+  border-top: 0;
+
+  a {
+    color: #fff;
+    &:hover { color: $lime; }
+  }
+
+  &__brand { color: $lime; }
+
+  &__credit {
+    color: $on-dark;
+    a { color: inherit; text-decoration: underline; }
+  }
+}
+
+// Inner pages — header band in the color of the page's card on the home page
+.docs-page-head {
+  border-bottom: 3px solid $dark;
+  &--lavender { background: $lavender; }
+  &--sky      { background: $sky; }
+  &--peach    { background: $peach; }
+  &--mint     { background: $mint; }
+  &--yellow   { background: $yellow; }
+  &--pink     { background: $pink; }
+  &--lime     { background: $lime; }
+  code { background: rgba(#fff, 0.6); }
+}
+
+// ── Home page ────────────────────────────────────────────────────────────
+// Layout, spacing and type sizes are Dopamine classes in the markup.
+// Below: only color, borders, shadows and text-transform.
+
+.muted       { color: $muted; }
+.accent-mint { color: $mint; }
+.uppercase   { text-transform: uppercase; }
+.hard-shadow { box-shadow: 6px 6px 0 $dark; }
+.pre-wrap    { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.demo-box--yellow { background: $yellow; border: 2px solid $dark; }
+.demo-box--lime   { background: $lime;   border: 2px solid $dark; }
+.demo-box--white  { background: #fff;    border: 2px solid $dark; }
+
+// Full-width bands
+.band--dark {
+  background: $dark;
+  color: #fff;
+  .muted { color: $on-dark; }
+}
+.band--sky   { background: $sky;   border-block: 3px solid $dark; }
+.band--paper { background: $paper; border-top: 3px solid $dark; }
+
+.icon-box {
+  border: 2px solid $dark;
+  color: $dark;
+  background: #fff;
+  &--sky      { background: $sky; }
+  &--mint     { background: $mint; }
+  &--yellow   { background: $yellow; }
+  &--peach    { background: $peach; }
+  &--pink     { background: $pink; }
+  &--lavender { background: $lavender; }
+  &--lime     { background: $lime; }
+}
+
+// Small labels
+.eyebrow {
+  border: 2px solid $dark;
+  color: $dark;
+  text-transform: uppercase;
+  &--mint     { background: $mint; }
+  &--lavender { background: $lavender; }
+  &--peach    { background: $peach; }
+}
+
+.tag {
+  color: $dark;
+  text-transform: uppercase;
+  &--yellow { background: $yellow; }
+  &--mint   { background: $mint; }
+  &--peach  { background: $peach; }
+  &--pink   { background: $pink; }
+}
+
+// Class-name chips on colored cards
+.chips code     { background: rgba(#fff, 0.6); }
+.chip--lime     { background: $lime; border: 2px solid $dark; }
+
+// Hero — version badge. Styled here, not with classes: the release script
+// (scripts/sync-docs-version.js) matches this span's exact class list.
+.home-wordmark {
+  span {
+    display: inline-block;
+    margin-left: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border: 2px solid $dark;
+    border-radius: 100px;
+    font-family: $font-mono;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+}
+
+.cmd {
+  background: $dark;
+  color: #fff;
+
+  code {
+    background: none;
+    color: $mint;
+    font-size: inherit;
+  }
+
+  &__prompt { color: rgba(#fff, 0.4); font-family: $font-mono; }
+
+  &__copy {
+    border: 0;
+    background: none;
+    color: rgba(#fff, 0.6);
+    cursor: pointer;
+    &:hover { color: #fff; }
+    .icon--check { display: none; }
+    &.is-copied {
+      color: $mint;
+      .icon--copy  { display: none; }
+      .icon--check { display: block; }
+    }
+  }
+}
+
+.btn {
+  background: #fff;
+  border: 2px solid $dark;
+  color: $dark;
+  box-shadow: 4px 4px 0 $dark;
+  text-transform: uppercase;
+  transition: box-shadow 0.15s, transform 0.15s;
+  &:hover { box-shadow: 6px 6px 0 $dark; transform: translate(-2px, -2px); }
+}
+
+.demo-card {
+  // dark strip behind the code footer, so the rounded corner has no light seam
+  background: linear-gradient(to top, $dark 2rem, #fff 2rem);
+  border: 2px solid $dark;
+  box-shadow: 8px 8px 0 $dark;
+
+  &__head { border-bottom: 2px solid $dark; }
+
+  &__out .comment { color: rgba(#fff, 0.4); }
+}
+
+// Intro
+.benefit { border-top: 2px solid $dark; }
+
+// Pixel section
+.code-panel {
+  border: 2px solid $on-dark-line;
+  &__head { border-bottom: 2px solid $on-dark-line; }
+  &--input pre code { color: #fff; }
+}
+
+.code-arrow {
+  color: rgba(#fff, 0.5);
+  .icon { color: $mint; }
+}
+
+.objection { border: 2px solid $on-dark-line; }
+
+// What it covers
+.cover {
+  border: 2px solid $dark;
+  &--mint     { background: $mint; }
+  &--lavender { background: linear-gradient(to top, $dark 2rem, $lavender 2rem); }
+  &__head { border-bottom: 2px solid $dark; }
+  &__row + &__row { border-top: 2px solid $dark; }
+}
+
+// Components
+.dark-box {
+  background: $dark;
+  color: $on-dark;
+}
+
+// Quick start
+.steps { list-style: none; }
+.step-num {
+  background: $dark;
+  color: #fff;
 }

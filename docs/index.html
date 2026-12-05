@@ -6,20 +6,23 @@
   <title>Dopamine Fluid — Docs</title>
   <link rel="canonical" href="https://panfotis.github.io/dopamine-fluid-css/">
   <meta name="author" content="Fotis Panokis">
+  <meta name="description" content="Fluid-first utility CSS that humans and AI read the same way. Write the pixel values from your design, ship rem. Layout, spacing and typography for fast prototyping and production.">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Dopamine Fluid",
-   "description":"A Node.js CLI that scans HTML/Twig templates and generates fluid CSS using clamp(), plus grid, flexbox and layout utilities. Zero runtime.",
+   "description":"Fluid-first utility CSS that humans and AI read the same way. A Node.js CLI that turns class names like fs-16-48 into clamp()-based CSS in rem: layout, spacing and typography for fast prototyping and production.",
    "codeRepository":"https://github.com/panfotis/dopamine-fluid-css",
    "url":"https://panfotis.github.io/dopamine-fluid-css/",
    "programmingLanguage":"CSS",
    "author":{"@type":"Person","name":"Fotis Panokis",
      "sameAs":["https://github.com/panfotis","https://www.npmjs.com/~fotispan"]}}
   </script>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components/menu/menu.css">
   <script src="components/menu.js" defer></script>
 </head>
 <body>
+<!-- Icons: Lucide (ISC License), https://lucide.dev -->
 
 <nav class="docs-nav menu">
   <a href="index.html" class="docs-nav__brand active">Dopamine Fluid</a>
@@ -36,133 +39,434 @@
     <a href="sass.html">Sass</a>
     <a href="components.html">Components</a>
     <a href="forms.html">Forms</a>
+    <a href="https://github.com/panfotis/dopamine-fluid-css" target="_blank" rel="noopener" class="docs-nav__github"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
   </div>
 </nav>
 
-<section class="docs-hero p-24-80">
-  <h1 class="fs-48-120 fw-bold lh-1">DOPAMINE FLUID<span class="fs-14-18 fw-100">v0.10.0</span></h1>
-  <p class="fs-28-48 fw-bold mb-16-40">THE CSS THAT MAKES YOU FEEL GOOD.</p>
-  <p class="fs-16-24 lh-1.5 mb-16-40">
-    Fluid typography, spacing, and grid layouts — all generated from class names. Zero runtime. Pure CSS output.
-  </p>
-</section>
-<section class="container-960 px-16-48 mt-40-80">
-  <p class="fs-16-24 lh-1.5 mb-12-24">Write a class name. Get fluid CSS. That's it. Dopamine Fluid turns class names into fluid CSS: typography, spacing, and layout that scale smoothly from mobile to ultrawide. No breakpoint-heavy clamp boilerplate. No pixel babysitting. One class, smooth everywhere.</p>
-  <p class="fs-16-24 lh-1.5 mb-12-24">Built for real-world projects, it includes a lightweight grid system with containers, ratio columns, and flexbox utilities. Everything you need for structure, nothing you do not: no colors, no tokens, no themes, no visual opinions. It does not fight your design system. It sits underneath it.</p>
-  <p class="fs-16-24 lh-1.5 mb-12-24">Drop it into a Drupal theme, a static site, or that legacy codebase everyone avoids. The CLI scans your templates, picks up only the classes you wrote, and outputs pure CSS. If it is not in your markup, it is not in your bundle.</p>
-  <p class="fs-16-24 lh-1.5 fw-bold">Class name equals spec. Build and done. CSS that makes you feel good.</p>
+<header class="docs-hero">
+  <div class="container-1296 px-16-48 pt-40-72 pb-48-96">
+    <h1 class="home-wordmark fs-48-132 fw-900 lh-1 ls-n4 mb-24-56">DOPAMINE FLUID<span class="fs-14-18 fw-100">v0.10.0</span></h1>
+    <div class="grid cols-1 cols-lg-6.5 gap-32-64 align-center">
+      <div>
+        <p class="fs-28-44 fw-900 lh-1.1 ls-n2 mb-12-20">THE CSS THAT MAKES YOU FEEL GOOD.</p>
+        <p class="fs-20-26 fw-bold lh-1.3 mb-12-20">Fluid CSS that humans and AI read the same way.</p>
+        <p class="muted fs-16-18 lh-1.6 maxw-520 mb-24-32">Fluid-first utility CSS for layout, spacing and typography. Write the pixel values from your design, ship rem. Prototype in minutes, ship the same code.</p>
+        <div class="flex flex-wrap align-center gap-12-16">
+          <div class="cmd inline-flex align-center gap-12 px-20 py-14 radius-12 fs-14-15">
+            <span class="cmd__prompt">$</span>
+            <code class="p-0 fw-500">npm i -D dopamine-fluid</code>
+            <button type="button" class="cmd__copy inline-flex p-0" data-copy="npm i -D dopamine-fluid" aria-label="Copy install command"><svg class="icon icon--copy w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon icon--check w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+          </div>
+          <a href="#docs" class="btn inline-flex align-center gap-8 px-24 py-14 radius-12 fs-14-15 fw-900 ls-2">Read the docs <svg class="icon w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="demo-card radius-16 overflow-hidden">
+        <div class="demo-card__head flex justify-between align-center gap-12 px-16-24 py-16">
+          <span class="fs-12 fw-900 ls-8">ONE CLASS, EVERY SCREEN</span>
+          <code>fs-16-48</code>
+        </div>
+        <div class="grid cols-3 gap-8-16 px-16-24 pt-24-32 pb-24">
+          <div class="text-center">
+            <div class="demo-box--blue radius-12 flex justify-center align-center h-96 fs-16 fw-900">Aa</div>
+            <p class="mono muted fs-12 mt-8">320px → 16px</p>
+          </div>
+          <div class="text-center">
+            <div class="demo-box--orange radius-12 flex justify-center align-center h-96 fs-32 fw-900">Aa</div>
+            <p class="mono muted fs-12 mt-8">880px → 32px</p>
+          </div>
+          <div class="text-center">
+            <div class="demo-box--red radius-12 flex justify-center align-center h-96 fs-48 fw-900">Aa</div>
+            <p class="mono muted fs-12 mt-8">1440px → 48px</p>
+          </div>
+        </div>
+        <pre class="demo-card__out overflow-auto px-16-24 py-16"><code class="fs-13"><span class="comment">/* compiled */</span>
+font-size: clamp(1rem, calc(2.8571vw + 0.4286rem), 3rem);</code></pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="container-1296 px-16-48 py-56-112">
+  <div class="grid cols-1 cols-lg-2.3 gap-32-96">
+    <div>
+      <h2 class="fs-36-56 fw-900 lh-1 ls-n3 mb-16-24">Write a class name, get fluid CSS.</h2>
+      <p class="flex flex-wrap align-center gap-8 mb-16-24"><code class="chip--lime fs-14-16">fs-16-48</code><span class="muted fs-14-15 fw-semibold">= 16px on a phone → 48px on a wide screen</span></p>
+      <p class="muted fs-16-18 lh-1.6 mb-16-20">The CLI scans your templates and compiles only the classes you use. Three ideas shape the rest.</p>
+      <p class="fs-16-18 fw-bold lh-1.5">Prototype in minutes, ship the same code. In production on Drupal themes, static sites and legacy codebases.</p>
+    </div>
+    <div class="stack-24-28">
+      <div class="benefit flex gap-16-20 pt-24-28">
+        <span class="icon-box icon-box--sky flex justify-center align-center shrink-0 w-44 h-44 radius-10"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg></span>
+        <div>
+          <h3 class="fs-20-24 fw-900 lh-1.2 ls-n2 mb-8">Fluid is built into the class.</h3>
+          <p class="muted fs-16-17 lh-1.6"><code>fs-16-48</code> scales smoothly from 16px on a phone to 48px on a wide screen. No breakpoint chain, and no <code>clamp()</code> to write by hand.</p>
+        </div>
+      </div>
+      <div class="benefit flex gap-16-20 pt-24-28">
+        <span class="icon-box icon-box--yellow flex justify-center align-center shrink-0 w-44 h-44 radius-10"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg></span>
+        <div>
+          <h3 class="fs-20-24 fw-900 lh-1.2 ls-n2 mb-8">The number is the design's number.</h3>
+          <p class="muted fs-16-17 lh-1.6">24px of padding is <code>p-24</code> and a 20px font is <code>fs-20</code>. Nothing to look up or convert, so you or your agent copy values straight from the design. The CSS ships in rem.</p>
+        </div>
+      </div>
+      <div class="benefit flex gap-16-20 pt-24-28">
+        <span class="icon-box icon-box--mint flex justify-center align-center shrink-0 w-44 h-44 radius-10"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
+        <div>
+          <h3 class="fs-20-24 fw-900 lh-1.2 ls-n2 mb-8">Structure only.</h3>
+          <p class="muted fs-16-17 lh-1.6">Layout, spacing and typography. No palette to configure and no theme to keep in sync: colors, shadows and states stay in your own CSS and tokens.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="container-960 px-16-48 mt-40-80">
-  <h2 class="fs-24-48 mb-12-24">Quick Start</h2>
-  <p class="fs-14-18 mb-12-24">Install the package, scaffold the starter structure, then build it:</p>
-  <pre class="block p-16-32 radius-8-16 demo-box mb-12-24" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5">npm install --save-dev dopamine-fluid sass concurrently browser-sync
-npx dopamine-fluid init
-npm run build         # if init added package.json scripts
-npm run dev           # watch + live reload</code></pre>
-  <p class="fs-14-18">Run <code>npm run dev</code> for watch + live reload. If your project does not use package.json scripts, run <code>npx dopamine</code> and <code>npx sass scss/main.scss:css/main.css scss/custom:css/custom --no-source-map</code> directly.</p>
+<section class="band--dark">
+  <div class="container-1296 px-16-48 py-56-112">
+    <div class="grid cols-1 cols-lg-2 gap-32-80 align-center mb-32-64">
+      <div>
+        <p class="eyebrow eyebrow--mint inline-block px-12 py-6 radius-100 fs-12 fw-800 ls-8 mb-16-20">The pixel question</p>
+        <h2 class="fs-36-60 fw-900 lh-1 ls-n3 mb-16-24">Pixels in the class.<br>Rem in the CSS.</h2>
+        <p class="fs-18-20 lh-1.55">The rules against pixel values were written for CSS that people maintain by hand. Now the compiler writes the rem, and an agent does the upkeep.</p>
+      </div>
+      <div class="stack-16">
+        <div class="code-panel code-panel--input radius-16 overflow-hidden">
+          <div class="code-panel__head px-20 py-12"><span class="tag tag--yellow inline-block px-10 py-4 radius-6 fs-11 fw-800 ls-8">You write</span></div>
+          <pre class="overflow-auto p-20"><code>&lt;h1 class="fs-16-48 p-24 mt-n10"&gt;</code></pre>
+        </div>
+        <p class="code-arrow mono flex justify-center align-center gap-8 fs-13"><svg class="icon w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg> npx dopamine</p>
+        <div class="code-panel radius-16 overflow-hidden">
+          <div class="code-panel__head px-20 py-12"><span class="tag tag--mint inline-block px-10 py-4 radius-6 fs-11 fw-800 ls-8">The browser gets</span></div>
+          <pre class="overflow-auto p-20"><code>.fs-16-48 {
+  font-size: clamp(1rem, calc(2.8571vw + 0.4286rem), 3rem);
+}
+.p-24   { padding: 1.5rem; }
+.mt-n10 { margin-top: -0.625rem; }</code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="grid cols-1 cols-md-3 gap-16-24 mb-32-64">
+      <div class="objection p-20-28 radius-16">
+        <p class="tag tag--yellow inline-block px-10 py-4 radius-6 fs-11 fw-800 ls-8 mb-12">Accessibility</p>
+        <h3 class="fs-18-22 fw-800 lh-1.2 ls-n2 mb-12">“Pixels ignore the reader's font size.”</h3>
+        <p class="muted fs-15-16 lh-1.6">Not here. Pixels are only in the class name. Every value compiles to rem, so text and spacing follow the browser's font-size setting: p-18 ships as 1.125rem.</p>
+      </div>
+      <div class="objection p-20-28 radius-16">
+        <p class="tag tag--peach inline-block px-10 py-4 radius-6 fs-11 fw-800 ls-8 mb-12">Consistency</p>
+        <h3 class="fs-18-22 fw-800 lh-1.2 ls-n2 mb-12">“Without a scale, values drift.”</h3>
+        <p class="muted fs-15-16 lh-1.6">A scale is something a model has to remember, and it differs per project. A number isn't: fs-24 means 24px everywhere, so an agent copies values straight from the design and can't pick a step that doesn't exist. The audit lists every value in use and suggests merges.</p>
+      </div>
+      <div class="objection p-20-28 radius-16">
+        <p class="tag tag--pink inline-block px-10 py-4 radius-6 fs-11 fw-800 ls-8 mb-12">Upkeep</p>
+        <h3 class="fs-18-22 fw-800 lh-1.2 ls-n2 mb-12">“Changing a value means editing many files.”</h3>
+        <p class="muted fs-15-16 lh-1.6">That was expensive by hand. The classes sit in the markup, next to the HTML they style, so one search shows every use, and an agent replaces them in seconds.</p>
+      </div>
+    </div>
+    <p class="accent-mint fs-18-22 fw-800 lh-1.35">Pixels are for the people and the models reading your code. Rem is for the browser.</p>
+  </div>
 </section>
 
-<section class="container-1200 px-16-48 mt-40-80 mb-40-80">
-  <h2 class="fs-24-48 mb-12-24">Documentation</h2>
-  <div class="docs-cards grid cols-1 cols-sm-2 cols-lg-3 gap-16-32">
-    <a href="typography.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Typography</h3>
+<section class="container-1296 px-16-48 py-56-112">
+  <div class="grid cols-1 cols-lg-1.2 gap-32-64">
+    <div>
+      <p class="eyebrow eyebrow--lavender inline-block px-12 py-6 radius-100 fs-12 fw-800 ls-8 mb-16-20">Built for the AI era</p>
+      <h2 class="fs-36-52 fw-900 lh-1 ls-n3 mb-16-20">Made for humans and AI agents</h2>
+      <p class="muted fs-16-18 lh-1.6">Dopamine doesn't need to be memorized. The grammar fits in one file, and that file ships with your project.</p>
+    </div>
+    <div class="grid cols-1 cols-sm-2 gap-16-24">
+      <div class="demo-box--blue hard-shadow radius-16 p-20-28">
+        <span class="icon-box flex justify-center align-center w-44 h-44 radius-10 mb-16"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <h3 class="uppercase fs-18-20 fw-900 lh-1.2 mb-12">Readable without docs</h3>
+        <p class="chips flex flex-wrap gap-6 mb-12"><code>p-16-32</code><code>cols-1.3</code><code>ratio-16/9</code></p>
+        <p class="fs-15-16 lh-1.55">The class name carries the value itself, so a model can write it and you can check it against the design at a glance.</p>
+      </div>
+      <div class="demo-box--green hard-shadow radius-16 p-20-28">
+        <span class="icon-box flex justify-center align-center w-44 h-44 radius-10 mb-16"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg></span>
+        <h3 class="uppercase fs-18-20 fw-900 lh-1.2 mb-12">No vocabulary to guess</h3>
+        <p class="fs-15-16 lh-1.55">There's nothing between the design and the class. 24px is <code>p-24</code>, and any whole pixel value works, so an agent has nothing to convert, look up or invent.</p>
+      </div>
+      <div class="demo-box--orange hard-shadow radius-16 p-20-28">
+        <span class="icon-box flex justify-center align-center w-44 h-44 radius-10 mb-16"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></span>
+        <h3 class="uppercase fs-18-20 fw-900 lh-1.2 mb-12">One small grammar</h3>
+        <p class="chips flex flex-wrap gap-6 mb-12"><code>fs-24</code><code>fs-16-48</code><code>fs-md-24</code></p>
+        <p class="fs-15-16 lh-1.55">Fixed, fluid, responsive: the same few patterns cover every numeric class, so the whole system fits in one prompt.</p>
+      </div>
+      <div class="demo-box--red hard-shadow radius-16 p-20-28">
+        <span class="icon-box flex justify-center align-center w-44 h-44 radius-10 mb-16"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>
+        <h3 class="uppercase fs-18-20 fw-900 lh-1.2 mb-12">Instructions included</h3>
+        <p class="fs-15-16 lh-1.55"><code>dopamine init</code> adds an <code>AGENTS.md</code> to your project: the syntax and workflow rules that Claude Code, Cursor, Copilot and other agents read before they write code. This site also publishes an <a href="llms.txt"><code>llms.txt</code></a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container-1296 px-16-48 pb-56-112">
+  <div class="demo-box--yellow hard-shadow radius-16-24 px-24-72 py-32-64 grid cols-1 cols-lg-5.6 gap-24-64 align-center">
+    <h2 class="fs-36-60 fw-900 lh-1 ls-n3">Free values,<br>kept tidy.</h2>
+    <div>
+      <p class="fs-16-18 lh-1.6 mb-16-20">Free values have a bad name because they pile up: 46 here, 48 there. One command lists every value in use, suggests which near-duplicate ranges to merge, and flags mixed spellings. Hand the report to your agent and the cleanup is one task.</p>
+      <p class="fs-16-18 lh-1.6 mb-16-24">The CSS itself is a build output, generated from your markup on every build, so there is no stylesheet to maintain. Delete a section from your templates and its CSS goes with it.</p>
+      <p class="cmd inline-flex align-center gap-12 px-20 py-14 radius-12 fs-14-15"><span class="cmd__prompt">$</span><code class="p-0 fw-500">npx dopamine-audit</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="container-1296 px-16-48 pb-56-112">
+  <h2 class="fs-36-56 fw-900 lh-1 ls-n3 mb-12">What it covers</h2>
+  <p class="muted fs-16-18 lh-1.6 maxw-760 mb-24-48">Deliberately small: a short list of classes to learn, no palette to configure, no theme to keep in sync with your tokens.</p>
+  <div class="grid cols-1 cols-lg-3.2 gap-16-24">
+    <div class="cover cover--mint hard-shadow radius-16 overflow-hidden">
+      <h3 class="cover__head uppercase px-20-28 py-16-20 fs-16-18 fw-900">Dopamine handles</h3>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">Layout</h4>
+        <p class="fs-14-15 lh-1.5 mb-8">grid, flexbox, containers, display, position, aspect ratio, order, z-index</p>
+        <p class="chips flex flex-wrap gap-6"><code>grid</code><code>cols-1.3</code><code>flex</code><code>sticky</code></p>
+      </div>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">Spacing</h4>
+        <p class="fs-14-15 lh-1.5 mb-8">padding, margin, gap, stack rhythm</p>
+        <p class="chips flex flex-wrap gap-6"><code>p-16-32</code><code>mx-auto</code><code>stack-16-32</code></p>
+      </div>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">Typography</h4>
+        <p class="fs-14-15 lh-1.5 mb-8">font size, weight, line height, letter spacing, alignment, truncation</p>
+        <p class="chips flex flex-wrap gap-6"><code>fs-16-48</code><code>fw-bold</code><code>lh-1.5</code></p>
+      </div>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">Sizing</h4>
+        <p class="fs-14-15 lh-1.5 mb-8">width, height, min/max, border radius</p>
+        <p class="chips flex flex-wrap gap-6"><code>w-50%</code><code>maxw-65ch</code><code>radius-8-16</code></p>
+      </div>
+    </div>
+    <div class="cover cover--lavender hard-shadow radius-16 overflow-hidden flex flex-col">
+      <h3 class="cover__head uppercase px-20-28 py-16-20 fs-16-18 fw-900">You (or your AI) handle</h3>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">Visual design</h4>
+        <p class="fs-14-15 lh-1.5">colors, backgrounds, borders, shadows</p>
+      </div>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">Brand</h4>
+        <p class="fs-14-15 lh-1.5">font families, animations, themes</p>
+      </div>
+      <div class="cover__row px-20-28 py-16-20">
+        <h4 class="fs-16-18 fw-900 mb-4">How</h4>
+        <p class="chips fs-14-15 lh-1.5">Use design tokens, CSS variables or your own SCSS in <code>scss/custom/</code>, with <code>df.fluid()</code> when a value should scale.</p>
+      </div>
+      <pre class="overflow-auto mt-auto px-20-28 py-20"><code>.card {
+  background: var(--brand);
+  padding: df.fluid(16, 48);
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="container-1296 px-16-48 pb-56-112">
+  <div class="grid cols-1 cols-lg-1.2 gap-32-64">
+    <div>
+      <p class="eyebrow eyebrow--peach inline-block px-12 py-6 radius-100 fs-12 fw-800 ls-8 mb-16-20">Behavior included</p>
+      <h2 class="fs-36-52 fw-900 lh-1 ls-n3 mb-16-20">Components without a theme.</h2>
+      <p class="muted fs-16-18 lh-1.6 mb-16-20">Accordion, tabs, modal, dropdown, collapse, menu, menu drawer and form controls. Structure and behavior only: no colors, nothing to override.</p>
+      <p class="muted fs-16-18 lh-1.6 mb-24-32">Style them with Dopamine classes and your own tokens. Plain JS, no framework. Load them from the CDN or import them with Sass.</p>
+      <a href="components.html" class="btn inline-flex align-center gap-8 px-24 py-14 radius-12 fs-14-15 fw-900 ls-2">See all components <svg class="icon w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <div>
+      <div class="grid cols-2 cols-md-4 gap-12-16 mb-16-24">
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--sky flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Accordion</h3>
+          <p class="muted fs-13-14 lh-1.45">Native &lt;details&gt;, animated close.</p>
+        </a>
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--peach flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Tabs</h3>
+          <p class="muted fs-13-14 lh-1.45">Arrow keys and full ARIA tablist.</p>
+        </a>
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--pink flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Modal</h3>
+          <p class="muted fs-13-14 lh-1.45">Focus trap, Escape to close, scroll lock.</p>
+        </a>
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--lavender flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Dropdown</h3>
+          <p class="muted fs-13-14 lh-1.45">Closes on Escape or outside click.</p>
+        </a>
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--lime flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H8"/><path d="M12 22v-6"/><path d="M12 8V2"/><path d="m15 19-3-3-3 3"/><path d="m15 5-3 3-3-3"/><path d="M16 12h-2"/><path d="M22 12h-2"/><path d="M4 12H2"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Collapse</h3>
+          <p class="muted fs-13-14 lh-1.45">Inline or floating panels.</p>
+        </a>
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--mint flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Menu</h3>
+          <p class="muted fs-13-14 lh-1.45">Burger menu with scroll lock.</p>
+        </a>
+        <a href="components.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--yellow flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Menu drawer</h3>
+          <p class="muted fs-13-14 lh-1.45">Desktop dropdown, mobile drawer.</p>
+        </a>
+        <a href="forms.html" class="demo-box demo-box--white block p-16-20 radius-14">
+          <span class="icon-box icon-box--sky flex justify-center align-center w-40 h-40 radius-10 mb-12"><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="12" r="3"/><rect width="20" height="14" x="2" y="5" rx="7"/></svg></span>
+          <h3 class="uppercase fs-14-15 fw-900 mb-8">Forms</h3>
+          <p class="muted fs-13-14 lh-1.45">Checkbox, radio, switch, input, select.</p>
+        </a>
+      </div>
+      <div class="dark-box radius-16 px-20-28 py-20-24">
+        <p class="uppercase fs-12 fw-800 ls-8 mb-12">Component classes + Dopamine classes</p>
+        <pre class="overflow-auto"><code>&lt;div class="accordion stack-8"&gt;
+  &lt;details class="accordion__item p-16-24 radius-12"&gt;
+    &lt;summary class="accordion__title fs-18-24"&gt;Question&lt;/summary&gt;
+    …
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band--sky" id="quick-start">
+  <div class="container-1296 px-16-48 py-48-96">
+    <div class="flex flex-wrap justify-between align-end gap-8-16 mb-24-40">
+      <h2 class="fs-36-56 fw-900 lh-1 ls-n3">Quick Start</h2>
+      <p class="fs-15-16">Three commands from zero to a live-reloading project.</p>
+    </div>
+    <ol class="steps grid cols-1 cols-md-3 gap-16-24 p-0 mb-16-24">
+      <li class="demo-box--white hard-shadow radius-16 p-20-24">
+        <h3 class="uppercase flex align-center gap-12 fs-16-18 fw-900 mb-16"><span class="step-num flex justify-center align-center shrink-0 w-28 h-28 radius-14 fs-13">1</span>Install</h3>
+        <pre class="pre-wrap p-16 radius-10"><code>npm install --save-dev dopamine-fluid sass concurrently browser-sync</code></pre>
+      </li>
+      <li class="demo-box--white hard-shadow radius-16 p-20-24">
+        <h3 class="uppercase flex align-center gap-12 fs-16-18 fw-900 mb-16"><span class="step-num flex justify-center align-center shrink-0 w-28 h-28 radius-14 fs-13">2</span>Scaffold</h3>
+        <pre class="pre-wrap p-16 radius-10"><code>npx dopamine-fluid init</code></pre>
+      </li>
+      <li class="demo-box--white hard-shadow radius-16 p-20-24">
+        <h3 class="uppercase flex align-center gap-12 fs-16-18 fw-900 mb-16"><span class="step-num flex justify-center align-center shrink-0 w-28 h-28 radius-14 fs-13">3</span>Run</h3>
+        <pre class="pre-wrap p-16 radius-10"><code>npm run dev</code></pre>
+      </li>
+    </ol>
+    <p class="fs-13-14 lh-1.6"><code>init</code> copies templates, an SCSS entry point, <code>dopamine.config.json</code>, a safelist and an <code>AGENTS.md</code>, and adds missing build/dev scripts to <code>package.json</code>. No package.json scripts? Run <code>npx dopamine</code> and <code>npx sass scss/main.scss:css/main.css scss/custom:css/custom --no-source-map</code> directly.</p>
+  </div>
+</section>
+
+<section class="container-1296 px-16-48 py-56-112" id="docs">
+  <h2 class="fs-36-56 fw-900 lh-1 ls-n3 mb-24-40">Documentation</h2>
+  <div class="docs-cards grid cols-1 cols-sm-2 cols-lg-3 gap-16-24">
+    <a href="typography.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Typography</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
       <p class="fs-14-18">Font size (fluid + fixed), font weight (named + numeric), line height.</p>
       <p class="fs-12-16 mt-8-16"><code>fs</code> <code>fw</code> <code>lh</code></p>
     </a>
-    <a href="spacing.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Spacing</h3>
-      <p class="fs-14-18">Padding and margin — all sides, individual, axes. Fixed and fluid.</p>
+    <a href="spacing.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Spacing</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+      <p class="fs-14-18">Padding and margin: all sides, individual, axes. Fixed and fluid.</p>
       <p class="fs-12-16 mt-8-16"><code>p</code> <code>pt</code> <code>pb</code> <code>px</code> <code>py</code> <code>m</code> <code>mt</code> <code>mb</code> <code>mx</code> <code>my</code></p>
     </a>
-    <a href="sizing.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Sizing</h3>
+    <a href="sizing.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Sizing</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
       <p class="fs-14-18">Width, height, min/max sizing, border radius.</p>
       <p class="fs-12-16 mt-8-16"><code>w</code> <code>h</code> <code>maxw</code> <code>minw</code> <code>maxh</code> <code>minh</code> <code>radius</code></p>
     </a>
-    <a href="grid.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Grid</h3>
+    <a href="grid.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Grid</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
       <p class="fs-14-18">Containers, columns (equal + ratios), gaps, grid alignment.</p>
       <p class="fs-12-16 mt-8-16"><code>container</code> <code>cols</code> <code>gap</code> <code>gapx</code> <code>gapy</code></p>
     </a>
-    <a href="flexbox.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Flexbox</h3>
+    <a href="flexbox.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Flexbox</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
       <p class="fs-14-18">Display, flex direction, justify, align, wrap. All with breakpoints.</p>
       <p class="fs-12-16 mt-8-16"><code>flex</code> <code>grid</code> <code>hidden</code> <code>justify-*</code> <code>align-*</code></p>
     </a>
-    <a href="utilities.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Utilities</h3>
+    <a href="utilities.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Utilities</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
       <p class="fs-14-18">Text alignment, position &amp; offsets, aspect ratio, object fit, overflow, z-index, truncate, sr-only.</p>
       <p class="fs-12-16 mt-8-16"><code>text-*</code> <code>inset</code> <code>ratio-16/9</code> <code>sticky</code> <code>overflow-*</code> <code>z-*</code> <code>truncate</code></p>
     </a>
-    <a href="sass.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Sass Addon</h3>
+    <a href="sass.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Sass Addon</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
       <p class="fs-14-18">The df.fluid() function for custom styles where you can't add classes.</p>
       <p class="fs-12-16 mt-8-16"><code>df.fluid()</code> <code>addons/sass/</code></p>
     </a>
-    <a href="components.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Components</h3>
-      <p class="fs-14-18">Pre-built structural CSS for accordion, modal, menu, tabs, dropdown, collapse. Style with classes.</p>
+    <a href="components.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Components</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+      <p class="fs-14-18">Structural CSS for accordion, modal, menu, tabs, dropdown, collapse.</p>
       <p class="fs-12-16 mt-8-16"><code>addons/components/</code></p>
     </a>
-    <a href="forms.html" class="block p-16-32 radius-8-16 demo-box">
-      <h3 class="fs-20-28 mb-8-16">Forms</h3>
-      <p class="fs-14-18">Pure-CSS styled checkboxes, radios, and switches. Native inputs stay in the DOM — accessible + form-submittable.</p>
+    <a href="forms.html" class="block p-16-32 radius-12-16 demo-box">
+      <div class="flex justify-between align-start gap-8 mb-8-16"><h3 class="fs-20-28 fw-900">Forms</h3><svg class="icon w-22 h-22 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+      <p class="fs-14-18">Pure-CSS checkboxes, radios and switches. Native inputs stay in the DOM.</p>
       <p class="fs-12-16 mt-8-16"><code>checkbox</code> <code>radio</code> <code>switch</code></p>
     </a>
   </div>
 </section>
 
-<section class="container-960 px-16-48 my-40-80">
-  <h2 class="fs-24-48 mb-12-24">Project Structure</h2>
-  <p class="fs-14-18 mb-12-24">The scaffolded project uses this structure. Generated files appear after the first build.</p>
-  <pre class="block p-16-32 radius-8-16 demo-box" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5">your-project/
-├── package.json                   # optional — init adds missing starter scripts
-├── dopamine.config.json           # scan/output configuration
-├── dopamine-safelist.txt                   # optional extra classes
+<section class="band--paper">
+  <div class="container-1296 px-16-48 py-56-112 grid cols-1 cols-lg-2 gap-32-64">
+    <div>
+      <h2 class="fs-28-36 fw-900 lh-1.1 ls-n2 mb-12">Project Structure</h2>
+      <p class="muted fs-14-16 lh-1.6 mb-16-24">What <code>dopamine init</code> scaffolds. Generated files appear after the first build.</p>
+      <pre class="overflow-auto p-16-24 radius-12-16"><code>your-project/
+├── package.json                   # optional
+├── dopamine.config.json           # scan/output config
+├── dopamine-safelist.txt          # extra classes
+├── AGENTS.md                      # for AI coding agents
 ├── templates/
 │   └── index.html                 # starter markup
 ├── scss/
-│   ├── _dopamine.scss             # generated — utility classes
-│   ├── _dopamine-functions.scss   # generated — fluid() + mixins
-│   ├── main.scss                  # your SCSS entrypoint
-│   └── custom/                    # optional extra SCSS files
+│   ├── _dopamine.scss             # generated utilities
+│   ├── _dopamine-functions.scss   # generated fluid()
+│   ├── main.scss                  # your entrypoint
+│   └── custom/                    # your extra SCSS
 └── css/
     ├── main.css                   # compiled output
-    └── custom/                    # compiled custom styles</code></pre>
-  <p class="fs-14-18 mt-12-24">Each <code>.scss</code> file in <code>scss/custom/</code> compiles to its own <code>css/custom/&lt;name&gt;.css</code>.</p>
-</section>
-
-<section class="container-960 px-16-48 my-40-80">
-  <h2 class="fs-24-48 mb-12-24">Class Audit</h2>
-  <p class="fs-14-18 mb-12-24">Find near-duplicate fluid classes across your templates and get merge suggestions to keep your CSS lean:</p>
-  <pre class="block p-16-32 radius-8-16 demo-box" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5">npx dopamine-audit</code></pre>
-  <p class="fs-14-18 mt-12-24">Reads <code>input</code> and <code>ext</code> from your config. Flags classes like <code>fs-16-20</code> and <code>fs-18-24</code> that are close enough to merge into one. Use <code>-o</code> to write the report to a file:</p>
-  <pre class="block p-16-32 radius-8-16 demo-box mt-12-24" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5">npx dopamine-audit -o</code></pre>
-</section>
-
-<section class="container-960 px-16-48 my-40-80">
-  <h2 class="fs-24-48 mb-12-24">Classes File</h2>
-  <p class="fs-14-18 mb-12-24">You can also provide classes directly in a plain text file — one class per line. Useful for prototyping, generating a utility stylesheet from a curated list, or integrating with tools that output class lists.</p>
-  <p class="fs-14-18 mb-12-24">Create a file (e.g. <code>dopamine-safelist.txt</code>):</p>
-  <pre class="block p-16-32 radius-8-16 demo-box mb-12-24" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5"># One class per line
+    └── custom/                    # compiled custom</code></pre>
+      <p class="muted fs-13-14 lh-1.6 mt-12">Each <code>.scss</code> file in <code>scss/custom/</code> compiles to its own <code>css/custom/&lt;name&gt;.css</code>.</p>
+    </div>
+    <div class="stack-32-48">
+      <div>
+        <h2 class="fs-28-36 fw-900 lh-1.1 ls-n2 mb-12">Class Audit</h2>
+        <p class="muted fs-14-16 lh-1.6 mb-16-24">Find near-duplicate fluid classes and mixed spellings across your templates, with merge suggestions.</p>
+        <pre class="overflow-auto p-16-24 radius-12-16"><code>npx dopamine-audit
+npx dopamine-audit -o     # write a report</code></pre>
+        <p class="muted fs-13-14 lh-1.6 mt-12">Reads <code>input</code> and <code>ext</code> from your config.</p>
+      </div>
+      <div>
+        <h2 class="fs-28-36 fw-900 lh-1.1 ls-n2 mb-12">Classes File</h2>
+        <p class="muted fs-14-16 lh-1.6 mb-16-24">Compile classes from a plain text file, one per line. For runtime-built class names and curated lists.</p>
+        <pre class="overflow-auto p-16-24 radius-12-16"><code># dopamine-safelist.txt
 fs-16-48
 cols-3</code></pre>
-  <p class="fs-14-18 mb-12-24">Empty lines and lines starting with <code>#</code> are ignored.</p>
-  <p class="fs-14-18 mb-12-24">Run it via CLI:</p>
-  <pre class="block p-16-32 radius-8-16 demo-box mb-12-24" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5">npx dopamine --classes dopamine-safelist.txt</code></pre>
-  <p class="fs-14-18 mb-12-24">Or set it in <code>dopamine.config.json</code>:</p>
-  <pre class="block p-16-32 radius-8-16 demo-box mb-12-24" style="overflow-x:auto;"><code class="fs-14-18 lh-1.5">{
-  "classes": "./dopamine-safelist.txt"
-}</code></pre>
-  <p class="fs-14-18 mt-12-24">Classes from the file are merged with any template-scanned classes. Unrecognized class names will trigger a warning so you can spot typos early. In watch mode, the classes file is also watched for changes.</p>
+        <p class="muted fs-13-14 lh-1.6 my-12">Empty lines and lines starting with <code>#</code> are ignored. Pass it on the command line, or set <code>"classes": "./dopamine-safelist.txt"</code> in <code>dopamine.config.json</code>:</p>
+        <pre class="overflow-auto p-16-24 radius-12-16"><code>npx dopamine --classes dopamine-safelist.txt</code></pre>
+        <p class="muted fs-13-14 lh-1.6 mt-12">Classes from the file are merged with the ones scanned from your templates, and the file is watched in watch mode. Unrecognized classes in this file trigger a warning that says how to fix them.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<footer class="container-1200 px-16-48 pt-24-48 mb-24-48 text-right">
-  <p class="fs-12-16">&copy; 2026 Dopamine Fluid — created and maintained by <a href="https://github.com/panfotis" rel="author">Fotis Panokis</a>.</p>
+<footer class="docs-footer">
+  <div class="container-1296 px-16-48 py-32-48">
+    <div class="flex flex-wrap justify-between align-end gap-16-32">
+      <p class="docs-footer__brand fs-28-44 fw-900 lh-1 ls-n3">DOPAMINE FLUID</p>
+      <nav class="flex flex-wrap gap-16-24 fs-14 fw-bold" aria-label="Footer">
+        <a href="https://github.com/panfotis/dopamine-fluid-css">GitHub</a>
+        <a href="https://www.npmjs.com/package/dopamine-fluid">npm</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/panfotis/dopamine-fluid-css/blob/main/starter/AGENTS.md">AGENTS.md</a>
+      </nav>
+    </div>
+    <p class="docs-footer__credit fs-12-14 mt-24-32">&copy; 2026 Dopamine Fluid. Created and maintained by <a href="https://github.com/panfotis" rel="author">Fotis Panokis</a> (<a href="https://www.fotispan.gr/" rel="author">fotispan.gr</a>). MIT licensed.</p>
+  </div>
 </footer>
 
-<a href="https://github.com/panfotis/dopamine-fluid-css" target="_blank" class="github-btn inline-flex align-center gap-8 px-16 py-8 fs-14 fw-bold radius-100"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+<script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn || !navigator.clipboard) return;
+    navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+      btn.classList.add('is-copied');
+      setTimeout(function () { btn.classList.remove('is-copied'); }, 1500);
+    });
+  });
+</script>
 </body>
 </html>

@@ -105,6 +105,7 @@ Any change that alters emitted CSS (rounding, escaping, rule formatting, breakpo
 
 ## Canonical references
 
+- **`docs/llms.txt`** — syntax summary for AI agents reading the docs site. Mirrors the cheat sheet in `starter/AGENTS.md`; update both when syntax changes.
 - **`README.md`** — user-facing class syntax. The golden test does NOT guard the README, so **update it manually** when `PREFIX_MAP` / `UNIT_RE` / `KEYWORD_MAP` change.
 - **`test/fixtures/golden.html`** — every supported class shape in one file. Executable reference for "what syntax works right now."
 - **`test/fixtures/golden.expected.*`** — current compiled output, committed. Never hand-edit; regenerate via `UPDATE_GOLDEN=1`.

@@ -1,0 +1,47 @@
+# Dopamine Fluid
+
+> Fluid CSS that humans and AI read the same way. A Node.js CLI (npm: `dopamine-fluid`) that scans HTML/Twig templates for utility class names like `fs-16-48`, `p-24` or `cols-1.3` and compiles only those into plain CSS: `clamp()` for fluid ranges, rem for fixed values. It covers layout, spacing and typography only. Colors, borders, shadows and themes are left to the project's own tokens or CSS. Zero runtime.
+
+Class names use pixel numbers because designs are specified in pixels; the output is always rem (`fs-16` → `font-size: 1rem`). There is no fixed scale: any whole pixel value is valid.
+
+## Syntax
+
+- Fixed: `prefix-{px}` → `p-24` = `padding: 1.5rem`.
+- Fluid: `prefix-{min}-{max}` → `fs-16-48` = `clamp()` from 16px at the small viewport to 48px at the large one (default 320–1440px, set in `dopamine.config.json`). Works on `fs`, paddings, margins, gaps, `w`/`maxw`/`minw`, `radius`, offsets, `stack`.
+- Breakpoint goes right after the prefix (mobile-first min-width): `fs-md-24`, `p-lg-16-48`, `text-md-center`.
+- Custom viewport for one class: `fs-16-48--375-1920`.
+- Keywords: `flex`, `grid`, `hidden`, `flex-col`, `justify-between`, `align-center`, `text-start`/`text-end`, `fw-semibold`, `relative`/`absolute`/`sticky`, `overflow-hidden`, `object-cover`, `truncate`, `sr-only`.
+- Grid: `cols-3` (equal), `cols-1.3` or `cols-1:3` (ratio 1fr 3fr), `cols-fit-250` (auto-fit, as many ≥250px columns as fit), `span-2` / `rowspan-2` on children, `gap-16-32`, `container-1200`.
+- Stack rhythm: `stack-16-32` on a parent spaces its direct children. An `mt-*` on a child overrides it.
+- Offsets: `top-0`, `inset-0`, `start-16` / `end-16` (logical), `top-10-30` (fluid), `bottom-n10` (negative).
+- Aspect ratio: `ratio-16/9` → `aspect-ratio: 16 / 9`.
+- Units (sizing prefixes only): `w-50%`, `h-100dvh`, `minh-80svh`, `maxw-65ch`.
+- Negatives via `n`: `mt-n10`, `ls-n2`, `z-n1`. Auto: `m-auto`, `mx-auto`, `w-auto`.
+- Heights are fixed-only: no `h-100-300`; use viewport units (`h-100dvh`).
+- Literal values: `lh-1.5` (line height), `fw-700`, `order-2`, `z-10`. `ls-5` is 5% of the font size (`0.05em`).
+
+## Rules for agents
+
+- Style with classes in the markup first. Write CSS only for what classes can't express (`:hover`, `:has()`, colors, shadows); put it in `scss/custom/` and use `df.fluid(16, 48)` instead of hardcoded px.
+- Never edit the generated CSS file. Change the class in the template and rebuild (`npm run build`).
+- Classes built at runtime (`'fs-' + size`) are invisible to the scanner: add the final names to `dopamine-safelist.txt`, one per line. The build warns about malformed classes in that file and says how to fix them.
+- Don't write Tailwind or Bootstrap syntax: `w-1/2` → `w-50%`, `md:flex` → `flex-md`, `space-y-4` → `stack-16`, `aspect-video` → `ratio-16/9`, `mx-4` means 4px here, not a scale step.
+- Prefer fluid and structural classes over breakpoint chains: `fs-16-48` over `fs-sm-18 fs-md-24 fs-lg-32`, `cols-fit-250` over `cols-1 cols-sm-2 cols-md-3`.
+- Prefer logical properties (`ps`/`pe`, `ms`/`me`, `text-start`/`text-end`, `start-*`/`end-*`).
+
+## Docs
+
+- [Typography](https://panfotis.github.io/dopamine-fluid-css/typography.html): font size, weight, line height, letter spacing
+- [Spacing](https://panfotis.github.io/dopamine-fluid-css/spacing.html): padding, margin, stack
+- [Sizing](https://panfotis.github.io/dopamine-fluid-css/sizing.html): width, height, min/max, radius
+- [Grid](https://panfotis.github.io/dopamine-fluid-css/grid.html): containers, columns, ratios, gaps
+- [Flexbox](https://panfotis.github.io/dopamine-fluid-css/flexbox.html): display, direction, justify, align, wrap
+- [Utilities](https://panfotis.github.io/dopamine-fluid-css/utilities.html): text alignment, position, offsets, aspect ratio, overflow, z-index
+- [Sass addon](https://panfotis.github.io/dopamine-fluid-css/sass.html): `df.fluid()` and breakpoint mixins
+
+## Optional
+
+- [Full class reference (README)](https://github.com/panfotis/dopamine-fluid-css#readme)
+- [AGENTS.md shipped with `dopamine init`](https://github.com/panfotis/dopamine-fluid-css/blob/main/starter/AGENTS.md)
+- [Components](https://panfotis.github.io/dopamine-fluid-css/components.html): structural CSS for accordion, modal, menu, tabs, dropdown, collapse
+- [Forms](https://panfotis.github.io/dopamine-fluid-css/forms.html): checkboxes, radios, switches

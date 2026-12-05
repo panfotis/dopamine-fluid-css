@@ -10,9 +10,11 @@
 
 **The CSS that makes you feel good.**
 
+**Fluid CSS that humans and AI read the same way.**
+
 Created and maintained by [Fotis Panokis](https://github.com/panfotis) (`@panfotis`).
 
-A Node.js CLI that scans your HTML/Twig templates and generates fluid CSS using `clamp()` — plus CSS Grid, flexbox, display, and layout utilities. All from class names. Zero runtime.
+Fluid-first utility CSS for layout, spacing and typography. Write `fs-16-48` and get a font size that grows from 16px on a phone to 48px on a wide screen, compiled to `clamp()` in rem. A Node.js CLI scans your HTML/Twig templates and generates only the classes you used. Prototype in minutes, ship the same code. Zero runtime.
 
 ```html
 <div class="container-1200 p-16-48">
@@ -42,6 +44,10 @@ dopamine ./templates --ext twig --out ./scss/_dopamine.scss
 
 - **Fluid by default** — every value scales smoothly via `clamp()`, no media query spam
 - **Class name = spec** — `fs-16-48` means font-size from 16px to 48px. Nothing to memorize
+- **Write pixels, ship rem** — numbers in class names are pixels from the design; the output is always rem
+- **AI-ready** — readable by any LLM without docs, and `dopamine init` ships an `AGENTS.md` for coding agents
+- **Prototype to production** — sketch a layout in the markup, then ship the same code
+- **Structure only** — layout, spacing and typography. Colors, borders and themes stay yours
 - **CSS Grid** — `grid cols-1 cols-md-1.3 cols-lg-4` with custom ratios via dot notation
 - **Keyword utilities** — display, flexbox, alignment, position, overflow, z-index
 - **Breakpoint variants** — any class + `-md`, `-lg`, `-xl` etc. for responsive behavior
@@ -50,6 +56,54 @@ dopamine ./templates --ext twig --out ./scss/_dopamine.scss
 - **Modern CSS reset** — included automatically in every build
 - **Only what you use** — scans your files, generates only the classes found
 - **Fast** — 100 files in ~50ms, deduplicates across all files
+
+---
+
+## Pixels in the class, rem in the CSS
+
+The rules against pixel values were written for CSS that people maintain by hand. Now the compiler writes the rem, and an agent does the upkeep.
+
+```html
+<h1 class="fs-16-48 p-24 mt-n10">
+```
+
+```css
+.fs-16-48 { font-size: clamp(1rem, calc(2.8571vw + 0.4286rem), 3rem); }
+.p-24     { padding: 1.5rem; }
+.mt-n10   { margin-top: -0.625rem; }
+```
+
+- **"Pixels ignore the reader's font size."** Not here. Pixels are only in the class name. Every value compiles to rem, so text and spacing follow the browser's font-size setting: `p-18` ships as `1.125rem`.
+- **"Without a scale, values drift."** A scale is something a model has to remember, and it differs per project. A number isn't: `fs-24` means 24px everywhere, so an agent copies values straight from the design and can't pick a step that doesn't exist. The audit lists every value in use and suggests merges.
+- **"Changing a value means editing many files."** That was expensive by hand. The classes sit in the markup, next to the HTML they style, so one search shows every use, and an agent replaces them in seconds.
+
+Pixels are for the people and the models reading your code. Rem is for the browser.
+
+## Made for humans and AI agents
+
+Dopamine doesn't need to be memorized. The grammar fits in one file, and that file ships with your project.
+
+- **Readable without docs.** `p-16-32`, `cols-1.3`, `ratio-16/9`, `maxw-65ch`: the class name carries the value itself, so a model can write it and you can check it against the design at a glance.
+- **No vocabulary to guess.** There's nothing between the design and the class. 24px is `p-24`, and any whole pixel value works, so an agent has nothing to convert, look up or invent.
+- **One small grammar.** `prefix-value` for fixed, `prefix-min-max` for fluid, a breakpoint right after the prefix for responsive. The same few patterns cover every numeric class, so the whole system fits in one prompt.
+- **Instructions included.** `dopamine init` adds an `AGENTS.md` to your project (see [AI coding agents](#ai-coding-agents)), and the docs site publishes an [`llms.txt`](https://panfotis.github.io/dopamine-fluid-css/llms.txt).
+
+## Free values, kept tidy
+
+Free values have a bad name because they pile up: 46 here, 48 there. `npx dopamine-audit` lists every value in use, suggests which near-duplicate ranges to merge, and flags mixed spellings. Hand the report to your agent and the cleanup is one task.
+
+The CSS itself is a build output, generated from your markup on every build, so there is no stylesheet to maintain. Delete a section from your templates and its CSS goes with it.
+
+## What it covers
+
+Deliberately small: a short list of classes to learn, no palette to configure, no theme to keep in sync with your tokens.
+
+| Dopamine handles | You (or your AI) handle |
+|---|---|
+| **Layout:** grid, flexbox, containers, display, position, aspect ratio, order, z-index | **Visual design:** colors, backgrounds, borders, shadows |
+| **Spacing:** padding, margin, gap, stack rhythm | **Brand:** font families, animations, themes |
+| **Typography:** font size, weight, line height, letter spacing, alignment, truncation | Use design tokens, CSS variables or your own SCSS in `scss/custom/`, with `df.fluid()` when a value should scale |
+| **Sizing:** width, height, min/max, border radius | |
 
 ---
 
