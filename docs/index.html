@@ -80,7 +80,7 @@
         </div>
         <div class="flex align-end gap-12 gap-sm-24 px-16-24 pt-20-28 pb-16-24">
           <div class="shrink-0 w-88 w-sm-120 text-center">
-            <div class="demo-box--paper grid cols-1 gap-4 p-8 h-140 radius-16 fs-11 fw-900" aria-hidden="true">
+            <div class="demo-box--paper grid cols-1 gap-4 p-8 h-120 radius-16 fs-11 fw-900" aria-hidden="true">
               <div class="demo-box--blue flex justify-center align-center radius-5">Aa</div>
               <div class="demo-box--orange flex justify-center align-center radius-5">Aa</div>
               <div class="demo-box--red flex justify-center align-center radius-5">Aa</div>
@@ -88,7 +88,7 @@
             <p class="mono muted fs-12 lh-1.4 mt-12">320px<br>1 column</p>
           </div>
           <div class="w-100% minw-0 text-center">
-            <div class="demo-box--paper grid cols-3 gap-6 gap-sm-12 p-12 p-sm-24 h-140 radius-10 fs-14 fs-sm-22 fw-900" aria-hidden="true">
+            <div class="demo-box--paper grid cols-3 gap-6 gap-sm-12 p-12 p-sm-24 h-120 radius-10 fs-14 fs-sm-22 fw-900" aria-hidden="true">
               <div class="demo-box--blue flex justify-center align-center radius-8">Aa</div>
               <div class="demo-box--orange flex justify-center align-center radius-8">Aa</div>
               <div class="demo-box--red flex justify-center align-center radius-8">Aa</div>
@@ -96,8 +96,12 @@
             <p class="mono muted fs-12 lh-1.4 mt-12">1440px<br>3 columns</p>
           </div>
         </div>
-        <pre class="demo-card__out pre-wrap px-16-24 py-16"><code class="fs-13"><span class="comment">&lt;!-- one element, five classes --&gt;</span>
-&lt;div class="grid cols-fit-200 gap-8-24 p-16-48 fs-16-32"&gt;</code></pre>
+        <pre class="demo-card__out pre-wrap px-16-24 py-16"><code class="fs-13"><span class="demo-card__in block mb-8">&lt;div class="grid cols-fit-200 gap-8-24 p-16-48 fs-16-32"&gt;</span><span class="comment">/* compiles to */</span>
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(…, 1fr));
+gap: clamp(0.5rem, …, 1.5rem);
+padding: clamp(1rem, …, 3rem);
+font-size: clamp(1rem, …, 2rem);</code></pre>
       </div>
     </div>
   </div>

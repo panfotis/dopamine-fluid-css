@@ -4,8 +4,8 @@
  *
  * Default viewport : 320px – 1440px
  * Breakpoints      : sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px, xxxl: 1600px, xxxxl: 1920px
- * Generated        : 12/5/2026, 6:29:44 PM
- * Rules            : 403
+ * Generated        : 12/5/2026, 6:31:34 PM
+ * Rules            : 402
  * ============================================== */
 /* Reset */
 *, *::before, *::after {
@@ -1223,11 +1223,6 @@ p, h1, h2, h3, h4, h5, h6 {
 .w-88 {
   /* fixed at 88px */
   width: 5.5rem;
-}
-
-.h-140 {
-  /* fixed at 140px */
-  height: 8.75rem;
 }
 
 .fs-11 {
@@ -2456,6 +2451,9 @@ footer {
 }
 .demo-card__out .comment {
   color: rgba(255, 255, 255, 0.4);
+}
+.demo-card__in {
+  color: #fff;
 }
 
 .benefit {
