@@ -4,7 +4,7 @@
  *
  * Default viewport : 320px – 1440px
  * Breakpoints      : sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px, xxxl: 1600px, xxxxl: 1920px
- * Generated        : 12/5/2026, 6:16:51 PM
+ * Generated        : 12/5/2026, 6:29:44 PM
  * Rules            : 403
  * ============================================== */
 /* Reset */
@@ -2012,6 +2012,7 @@ a {
 }
 
 .docs-hero {
+  background: #6ee7b7;
   color: #0f0f0f;
   border-bottom: 3px solid #0f0f0f;
   animation: hero-colors 20s ease infinite;

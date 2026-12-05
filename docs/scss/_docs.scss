@@ -198,6 +198,7 @@ a {
 
 // Hero — cycling background colors
 .docs-hero {
+  background: $mint; // shown when animations are blocked
   color: $dark;
   border-bottom: 3px solid $dark;
   animation: hero-colors 20s ease infinite;
