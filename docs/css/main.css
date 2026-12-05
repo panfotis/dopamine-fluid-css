@@ -4,8 +4,8 @@
  *
  * Default viewport : 320px – 1440px
  * Breakpoints      : sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px, xxxl: 1600px, xxxxl: 1920px
- * Generated        : 12/5/2026, 3:17:45 PM
- * Rules            : 391
+ * Generated        : 12/5/2026, 6:16:51 PM
+ * Rules            : 403
  * ============================================== */
 /* Reset */
 *, *::before, *::after {
@@ -1212,28 +1212,83 @@ p, h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.08em;
 }
 
-.pt-24-32 {
-  padding-top: clamp(1.5rem, 0.7143vw + 1.3571rem, 2rem);
+.pt-20-28 {
+  padding-top: clamp(1.25rem, 0.7143vw + 1.1071rem, 1.75rem);
 }
 
-.h-96 {
-  /* fixed at 96px */
-  height: 6rem;
+.pb-16-24 {
+  padding-bottom: clamp(1rem, 0.7143vw + 0.8571rem, 1.5rem);
 }
 
-.mt-8 {
-  /* fixed at 8px */
-  margin-top: 0.5rem;
+.w-88 {
+  /* fixed at 88px */
+  width: 5.5rem;
 }
 
-.fs-48 {
-  /* fixed at 48px */
-  font-size: 3rem;
+.h-140 {
+  /* fixed at 140px */
+  height: 8.75rem;
+}
+
+.fs-11 {
+  /* fixed at 11px */
+  font-size: 0.6875rem;
+}
+
+.radius-5 {
+  /* fixed at 5px */
+  border-radius: 0.3125rem;
+}
+
+.lh-1\.4 {
+  line-height: 1.4;
+}
+
+.mt-12 {
+  /* fixed at 12px */
+  margin-top: 0.75rem;
+}
+
+.minw-0 {
+  /* fixed at 0px */
+  min-width: 0rem;
+}
+
+.gap-6 {
+  /* fixed at 6px */
+  gap: 0.375rem;
+}
+
+.p-12 {
+  /* fixed at 12px */
+  padding: 0.75rem;
+}
+
+.radius-10 {
+  /* fixed at 10px */
+  border-radius: 0.625rem;
 }
 
 .fs-13 {
   /* fixed at 13px */
   font-size: 0.8125rem;
+}
+
+.cols-fit-200 {
+  grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
+}
+
+.gap-8-24 {
+  gap: clamp(0.5rem, 1.4286vw + 0.2143rem, 1.5rem);
+}
+
+.p-16-48 {
+  padding: clamp(1rem, 2.8571vw + 0.4286rem, 3rem);
+}
+
+.fs-16-32 {
+  /* viewport: 375px–1440px [prefix-config] */
+  font-size: clamp(1rem, 1.5023vw + 0.6479rem, 2rem);
 }
 
 .py-56-112 {
@@ -1278,11 +1333,6 @@ p, h1, h2, h3, h4, h5, h6 {
 .h-44 {
   /* fixed at 44px */
   height: 2.75rem;
-}
-
-.radius-10 {
-  /* fixed at 10px */
-  border-radius: 0.625rem;
 }
 
 .w-22 {
@@ -1355,11 +1405,6 @@ p, h1, h2, h3, h4, h5, h6 {
   border-radius: 0.375rem;
 }
 
-.fs-11 {
-  /* fixed at 11px */
-  font-size: 0.6875rem;
-}
-
 .p-20 {
   /* fixed at 20px */
   padding: 1.25rem;
@@ -1396,11 +1441,6 @@ p, h1, h2, h3, h4, h5, h6 {
 .fs-36-52 {
   /* viewport: 375px–1440px [prefix-config] */
   font-size: clamp(2.25rem, 1.5023vw + 1.8979rem, 3.25rem);
-}
-
-.gap-6 {
-  /* fixed at 6px */
-  gap: 0.375rem;
 }
 
 .pb-56-112 {
@@ -1520,11 +1560,6 @@ p, h1, h2, h3, h4, h5, h6 {
   font-size: clamp(1.75rem, 0.7512vw + 1.5739rem, 2.25rem);
 }
 
-.mt-12 {
-  /* fixed at 12px */
-  margin-top: 0.75rem;
-}
-
 :where(.stack-32-48) > * + * {
   margin-top: clamp(2rem, 1.4286vw + 1.7143rem, 3rem);
 }
@@ -1537,10 +1572,6 @@ p, h1, h2, h3, h4, h5, h6 {
 
 .cols-fit-250 {
   grid-template-columns: repeat(auto-fit, minmax(min(15.625rem, 100%), 1fr));
-}
-
-.cols-fit-200 {
-  grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr));
 }
 
 .cols-fill-200 {
@@ -1615,6 +1646,26 @@ p, h1, h2, h3, h4, h5, h6 {
   }
   .cols-sm-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gap-sm-24 {
+    /* fixed at 24px */
+    gap: 1.5rem;
+  }
+  .w-sm-120 {
+    /* fixed at 120px */
+    width: 7.5rem;
+  }
+  .gap-sm-12 {
+    /* fixed at 12px */
+    gap: 0.75rem;
+  }
+  .p-sm-24 {
+    /* fixed at 24px */
+    padding: 1.5rem;
+  }
+  .fs-sm-22 {
+    /* fixed at 22px */
+    font-size: 1.375rem;
   }
 }
 /* md — min-width: 768px */
@@ -2240,6 +2291,11 @@ footer {
 
 .demo-box--white {
   background: #fff;
+  border: 2px solid #0f0f0f;
+}
+
+.demo-box--paper {
+  background: #f4f4f2;
   border: 2px solid #0f0f0f;
 }
 

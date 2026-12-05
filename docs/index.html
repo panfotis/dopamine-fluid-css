@@ -74,26 +74,30 @@
         </div>
       </div>
       <div class="demo-card radius-16 overflow-hidden">
-        <div class="demo-card__head flex justify-between align-center gap-12 px-16-24 py-16">
-          <span class="fs-12 fw-900 ls-8">ONE CLASS, EVERY SCREEN</span>
-          <code>fs-16-48</code>
+        <div class="demo-card__head flex flex-wrap justify-between align-center gap-8 px-16-24 py-16">
+          <span class="fs-12 fw-900 ls-8">A FEW CLASSES, EVERY SCREEN</span>
+          <code>0 media queries</code>
         </div>
-        <div class="grid cols-3 gap-8-16 px-16-24 pt-24-32 pb-24">
-          <div class="text-center">
-            <div class="demo-box--blue radius-12 flex justify-center align-center h-96 fs-16 fw-900">Aa</div>
-            <p class="mono muted fs-12 mt-8">320px → 16px</p>
+        <div class="flex align-end gap-12 gap-sm-24 px-16-24 pt-20-28 pb-16-24">
+          <div class="shrink-0 w-88 w-sm-120 text-center">
+            <div class="demo-box--paper grid cols-1 gap-4 p-8 h-140 radius-16 fs-11 fw-900" aria-hidden="true">
+              <div class="demo-box--blue flex justify-center align-center radius-5">Aa</div>
+              <div class="demo-box--orange flex justify-center align-center radius-5">Aa</div>
+              <div class="demo-box--red flex justify-center align-center radius-5">Aa</div>
+            </div>
+            <p class="mono muted fs-12 lh-1.4 mt-12">320px<br>1 column</p>
           </div>
-          <div class="text-center">
-            <div class="demo-box--orange radius-12 flex justify-center align-center h-96 fs-32 fw-900">Aa</div>
-            <p class="mono muted fs-12 mt-8">880px → 32px</p>
-          </div>
-          <div class="text-center">
-            <div class="demo-box--red radius-12 flex justify-center align-center h-96 fs-48 fw-900">Aa</div>
-            <p class="mono muted fs-12 mt-8">1440px → 48px</p>
+          <div class="w-100% minw-0 text-center">
+            <div class="demo-box--paper grid cols-3 gap-6 gap-sm-12 p-12 p-sm-24 h-140 radius-10 fs-14 fs-sm-22 fw-900" aria-hidden="true">
+              <div class="demo-box--blue flex justify-center align-center radius-8">Aa</div>
+              <div class="demo-box--orange flex justify-center align-center radius-8">Aa</div>
+              <div class="demo-box--red flex justify-center align-center radius-8">Aa</div>
+            </div>
+            <p class="mono muted fs-12 lh-1.4 mt-12">1440px<br>3 columns</p>
           </div>
         </div>
-        <pre class="demo-card__out overflow-auto px-16-24 py-16"><code class="fs-13"><span class="comment">/* compiled */</span>
-font-size: clamp(1rem, calc(2.8571vw + 0.4286rem), 3rem);</code></pre>
+        <pre class="demo-card__out pre-wrap px-16-24 py-16"><code class="fs-13"><span class="comment">&lt;!-- one element, five classes --&gt;</span>
+&lt;div class="grid cols-fit-200 gap-8-24 p-16-48 fs-16-32"&gt;</code></pre>
       </div>
     </div>
   </div>
