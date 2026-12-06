@@ -16,6 +16,9 @@ docs/
 ├── flexbox.html
 ├── utilities.html
 ├── components.html
+├── playground.html         ← class playground
+├── playground.js           ← generated from src/ (committed)
+├── src/                    ← playground source: compile.js (no DOM, tested), playground.js (UI)
 ├── search.js               ← search filter (plain JS)
 ├── dopamine.config.json    ← config for docs
 ├── scss/
@@ -47,6 +50,12 @@ npm run docs:dev
 
 1. `docs:dopamine` — scans `docs/*.html` for Dopamine classes → generates `docs/scss/_dopamine.scss`
 2. `docs:sass` — compiles `docs/scss/main.scss` → `docs/css/main.css` + component CSS
+
+The playground bundle is built separately, after changing `docs/src/` or the `lib/` parser/generator:
+
+```bash
+node scripts/build-playground.js   # → docs/playground.js (commit it)
+```
 
 ### Adding a new page
 

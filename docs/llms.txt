@@ -38,6 +38,7 @@ Class names use pixel numbers because designs are specified in pixels; the outpu
 - [Flexbox](https://panfotis.github.io/dopamine-fluid-css/flexbox.html): display, direction, justify, align, wrap
 - [Utilities](https://panfotis.github.io/dopamine-fluid-css/utilities.html): text alignment, position, offsets, aspect ratio, overflow, z-index
 - [Sass addon](https://panfotis.github.io/dopamine-fluid-css/sass.html): `df.fluid()` and breakpoint mixins
+- [Playground](https://panfotis.github.io/dopamine-fluid-css/playground.html): type classes, see the compiled CSS and the values at any screen width
 
 ## Optional
 

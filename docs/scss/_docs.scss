@@ -106,6 +106,21 @@ a {
     svg { width: 14px; height: 14px; fill: currentColor; }
   }
 
+  // Playground pill (drawer) + "Try it" pill (mobile bar, next to the burger)
+  .docs-nav__playground,
+  .docs-nav__try {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: $lime;
+    border-color: $lime;
+    color: $dark;
+    &:hover, &.active { color: $dark; background: $lime; border-color: #fff; }
+    svg { width: 14px; height: 14px; }
+  }
+  .docs-nav__playground { align-self: flex-start; }
+  .docs-nav__try { margin-right: 0.25rem; }
+
   .docs-nav__brand {
     color: #fff;
     font-weight: 900;
@@ -154,10 +169,12 @@ a {
       background: none;
     }
 
-    .docs-nav__github {
+    .docs-nav__github,
+    .docs-nav__playground {
       align-self: center;
       margin-left: 0.35rem;
     }
+    .docs-nav__try { display: none; }
   }
 }
 
@@ -370,6 +387,7 @@ footer {
 }
 .band--sky   { background: $sky;   border-block: 3px solid $dark; }
 .band--paper { background: $paper; border-top: 3px solid $dark; }
+.band--yellow { background: $yellow; border-top: 3px solid $dark; }
 
 .icon-box {
   border: 2px solid $dark;
@@ -470,6 +488,14 @@ footer {
 
   &__out .comment { color: rgba(#fff, 0.4); }
   &__in { color: #fff; }
+
+  &__link {
+    background: $dark;
+    color: #fff;
+    border-top: 1px solid $on-dark-line;
+    svg { color: $lime; transition: transform 0.15s; }
+    &:hover svg { transform: translateX(3px); }
+  }
 }
 
 // Intro
@@ -510,3 +536,244 @@ footer {
   background: $dark;
   color: #fff;
 }
+
+// Playground (playground.html, docs/src/playground.js)
+$ring: 0 0 0 3px $lime, 0 0 0 5px $dark;
+
+.pg [hidden] { display: none !important; }
+
+.pg-input {
+  background: #fff;
+  border: 2px solid $dark;
+  box-shadow: 4px 4px 0 $dark;
+  cursor: text;
+  &:focus-within { box-shadow: $ring; }
+  &__attr { color: rgba($dark, 0.4); }
+  textarea {
+    display: block;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: $dark;
+    resize: none;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+
+.pg-share {
+  cursor: pointer;
+  .icon--check, .pg-share__done { display: none; }
+  &.is-copied {
+    background: $mint;
+    .icon--link, .pg-share__idle { display: none; }
+    .icon--check { display: block; }
+    .pg-share__done { display: inline; }
+  }
+}
+
+.pg-unknown { background: $pink; border: 2px solid $dark; }
+
+.pg-chip {
+  background: #fff;
+  border: 2px solid $dark;
+  color: $dark;
+  cursor: pointer;
+  &:hover { background: $paper; }
+  &[aria-pressed="true"] { background: $lime; }
+}
+
+.pg-panel {
+  background: #fff;
+  border: 2px solid $dark;
+  box-shadow: 8px 8px 0 $dark;
+  &__head { border-bottom: 2px solid $dark; }
+}
+
+.pg-readout-w { background: $dark; color: $mint; }
+
+.pg-stage { background: $paper; }
+
+// Width marker above the frame: |——— 880px ———|
+.pg-dim {
+  position: relative;
+  border-inline: 2px solid $dark;
+  line-height: 1;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1.5px solid $dark;
+  }
+  span { position: relative; padding: 0 6px; background: $paper; }
+}
+
+.pg-viewport {
+  height: 100%;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1.5px $dark;
+  overflow: hidden;
+  iframe { display: block; border: 0; transform-origin: 0 0; }
+}
+
+// The track starts where the domain starts (--x0 = min/max of the stage) so
+// the thumb centre sits on the frame's right edge at every width.
+@mixin pg-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid $dark;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 2px 2px 0 $dark;
+  cursor: grab;
+}
+
+.pg-slider {
+  --thumb: 24px;
+  --h: 36px;
+  position: relative;
+  margin-left: calc(var(--x0, 0) * 100%);
+  @media (pointer: coarse) { --thumb: 28px; --h: 44px; }
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(var(--h) / 2 - 4px);
+    height: 8px;
+    border-radius: 100px;
+    pointer-events: none;
+  }
+  &::before { right: 0; background: rgba($dark, 0.12); }
+  &::after { width: var(--fill, 0%); background: $lime; box-shadow: inset 0 0 0 1.5px $dark; }
+
+  input {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: calc(100% + var(--thumb));
+    height: var(--h);
+    margin: 0 0 0 calc(var(--thumb) / -2);
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    &::-webkit-slider-runnable-track { height: var(--h); background: transparent; }
+    &::-moz-range-track { background: transparent; }
+    &::-webkit-slider-thumb {
+      @include pg-thumb;
+      -webkit-appearance: none;
+      margin-top: calc((var(--h) - var(--thumb)) / 2);
+    }
+    &::-moz-range-thumb { @include pg-thumb; }
+    &:focus-visible { outline: 0; }
+    &:focus-visible::-webkit-slider-thumb { box-shadow: $ring; }
+    &:focus-visible::-moz-range-thumb { box-shadow: $ring; }
+  }
+}
+
+.pg-ticks {
+  position: relative;
+  height: 1.6em;
+  margin-top: calc((var(--thumb) - var(--h)) / 2);
+  color: $muted;
+}
+
+.pg-tick {
+  position: absolute;
+  top: 0;
+  left: calc(var(--p) * 100%);
+  transform: translateX(-50%);
+  padding-top: 6px;
+  line-height: 1;
+  white-space: nowrap;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - 0.75px);
+    width: 1.5px;
+    height: 4px;
+    background: currentColor;
+  }
+  &.is-range { color: $dark; font-weight: 700; }
+  &.is-end { transform: translateX(-100%); &::before { left: auto; right: 0; } }
+}
+
+.pg-range { border-top: 2px solid $dark; }
+
+.pg-num {
+  background: #fff;
+  border: 2px solid $dark;
+  color: $dark;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  &::-webkit-inner-spin-button, &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  &:focus-visible { outline: 2px solid $dark; outline-offset: 2px; }
+  &.is-custom { background: $lime; }
+  &[aria-invalid="true"] { background: $pink; }
+}
+
+.pg-reset {
+  background: none;
+  border: 0;
+  color: $dark;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pg-css {
+  background: $dark;
+  border: 2px solid $dark;
+  color: #fff;
+  &__head { border-bottom: 1px solid $on-dark-line; }
+  pre { margin: 0; }
+}
+
+.pg-copy {
+  background: rgba(#fff, 0.1);
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  &:hover { background: rgba(#fff, 0.2); }
+  .icon--check { display: none; }
+  &.is-copied {
+    color: $mint;
+    .icon--copy  { display: none; }
+    .icon--check { display: block; }
+  }
+}
+
+// One span per CSS line; long values wrap with a hanging indent, never scroll.
+.pg-line {
+  display: block;
+  padding-left: calc((var(--i, 0) + 2) * 1ch);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  &--rule    { color: #fff; }
+  &--comment { color: rgba(#fff, 0.4); }
+}
+
+.pg-curve {
+  background: #fff;
+  border: 2px solid $dark;
+  &__svg    { font-family: $font-mono; font-size: 11px; overflow: visible; }
+  &__band   { fill: $paper; }
+  &__axis   { stroke: $dark; stroke-width: 1.5; }
+  &__line   { fill: none; stroke: $dark; stroke-width: 2.5; stroke-linejoin: round; }
+  &__line.is-dashed { stroke-dasharray: 6 5; }
+  &__marker { stroke: $dark; stroke-width: 1; stroke-dasharray: 3 3; }
+  &__dot    { fill: $lime; stroke: $dark; stroke-width: 2; }
+  &__label, &__tick { fill: $dark; font-weight: 700; }
+  &__note   { fill: $muted; }
+}
+
+// Example chips toggle their classes on the line
+// + / ✓ for add-ons, ○ / ● for pick-one rows (data-group)
+.pg-chip[data-classes]::before { content: "+"; margin-right: 0.35em; }
+.pg-chip[data-classes][aria-pressed="true"]::before { content: "✓"; }
+.pg-chip[data-group]::before { content: "○"; }
+.pg-chip[data-group][aria-pressed="true"]::before { content: "●"; }

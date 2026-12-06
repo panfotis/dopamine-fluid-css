@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dopamine Fluid — Playground</title>
+  <link rel="canonical" href="https://panfotis.github.io/dopamine-fluid-css/playground.html">
+  <meta name="description" content="Type Dopamine Fluid class names and see the fluid CSS they compile to. Drag the screen width and watch the values scale. Runs in your browser.">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dopamine Fluid">
+  <meta property="og:title" content="Dopamine Fluid — Playground">
+  <meta property="og:description" content="Type Dopamine Fluid class names and see the fluid CSS they compile to. Drag the screen width and watch the values scale. Runs in your browser.">
+  <meta property="og:url" content="https://panfotis.github.io/dopamine-fluid-css/playground.html">
+  <meta property="og:image" content="https://panfotis.github.io/dopamine-fluid-css/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dopamine Fluid: fluid CSS that humans and AI read the same way.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components/menu/menu.css">
+  <script src="components/menu.js" defer></script>
+  <script src="playground.js" defer></script>
+</head>
+<body>
+<!-- Icons: Lucide (ISC License), https://lucide.dev -->
+
+<nav class="docs-nav menu">
+  <a href="index.html" class="docs-nav__brand">Dopamine Fluid</a>
+  <button class="menu__toggle">&#9776;</button>
+  <div class="menu__overlay"></div>
+  <div class="menu__drawer">
+    <button class="menu__close p-8 fs-24">&times;</button>
+    <a href="typography.html">Typography</a>
+    <a href="spacing.html">Spacing</a>
+    <a href="sizing.html">Sizing</a>
+    <a href="grid.html">Grid</a>
+    <a href="flexbox.html">Flexbox</a>
+    <a href="utilities.html">Utilities</a>
+    <a href="sass.html">Sass</a>
+    <a href="components.html">Components</a>
+    <a href="forms.html">Forms</a>
+    <a href="playground.html" class="docs-nav__playground active" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Playground</a>
+    <a href="https://github.com/panfotis/dopamine-fluid-css" target="_blank" rel="noopener" class="docs-nav__github"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </div>
+</nav>
+
+<header class="docs-page-head docs-page-head--lime">
+  <div class="container-1296 px-16-48 pt-32-64 pb-24-48">
+    <h1 class="fs-36-72 fw-900 lh-1 ls-n3 mb-12-20">Playground</h1>
+    <p class="fs-16-20 lh-1.5 maxw-760">Type a class and drag the screen. Pixels go in the class name, fluid CSS comes out. It runs in your browser with the same parser as the CLI.</p>
+  </div>
+</header>
+
+<main class="pg container-1296 px-16-48 pt-24-40 pb-48-72 stack-20-28">
+
+  <div class="stack-12">
+    <div class="flex align-center gap-12">
+      <label class="pg-input flex align-start gap-10 w-100% minw-0 px-16 py-14 radius-12">
+        <span class="pg-input__attr mono fs-16 lh-1.5" aria-hidden="true">class=</span>
+        <textarea id="pg-classes" class="mono fs-16 fw-500 lh-1.5 w-100% p-0" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Class names, separated by spaces">fs-16-48 p-16-40</textarea>
+      </label>
+      <button type="button" id="pg-share" class="btn pg-share inline-flex align-center gap-8 shrink-0 p-14 px-md-20 radius-12 fs-14 fw-900 ls-2" data-copy="" aria-label="Copy a link to this setup">
+        <svg class="icon icon--link w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <svg class="icon icon--check w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span class="hidden inline-md"><span class="pg-share__idle">Copy link</span><span class="pg-share__done">Link copied</span></span>
+      </button>
+    </div>
+
+    <div role="status">
+      <div id="pg-unknown" class="pg-unknown flex align-start gap-10 px-14 py-10 radius-10" hidden>
+        <svg class="icon w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <div class="minw-0">
+          <p id="pg-unknown-title" class="pre-wrap mono fs-14 fw-bold lh-1.3"></p>
+          <div id="pg-unknown-hint" class="pre-wrap fs-14 lh-1.45"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-8">
+      <div class="flex flex-col flex-md-row align-start gap-6 gap-md-12" role="group" aria-label="Type">
+        <span class="muted fs-13 fw-semibold w-md-80 shrink-0 pt-md-8" aria-hidden="true">Type</span>
+        <div class="flex flex-wrap gap-8">
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="fs-16-48" title="fs-16-48" aria-pressed="false">Size</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="fw-900" title="fw-900" aria-pressed="false">Weight</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="lh-1.1" title="lh-1.1" aria-pressed="false">Line height</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="ls-10" title="ls-10" aria-pressed="false">Letter spacing</button>
+        </div>
+      </div>
+      <div class="flex flex-col flex-md-row align-start gap-6 gap-md-12" role="group" aria-label="Spacing">
+        <span class="muted fs-13 fw-semibold w-md-80 shrink-0 pt-md-8" aria-hidden="true">Spacing</span>
+        <div class="flex flex-wrap gap-8">
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="p-16-40" title="p-16-40" aria-pressed="false">Padding</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="m-8-40" title="m-8-40" aria-pressed="false">Margin</button>
+        </div>
+      </div>
+      <div class="flex flex-col flex-md-row align-start gap-6 gap-md-12" role="group" aria-label="Layout">
+        <span class="muted fs-13 fw-semibold w-md-80 shrink-0 pt-md-8" aria-hidden="true">Layout</span>
+        <div class="flex flex-wrap gap-8">
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="stack-8-32" data-group="layout" title="stack-8-32" aria-pressed="false">Stack</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="grid cols-md-3 gap-8-24" data-group="layout" title="grid cols-md-3 gap-8-24" aria-pressed="false">Columns</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="grid cols-fit-240 gap-8-24" data-group="layout" title="grid cols-fit-240 gap-8-24" aria-pressed="false">Card grid</button>
+          <button type="button" class="pg-chip px-14 py-6 radius-100 fs-13 fw-bold" data-classes="flex justify-between gap-8-24" data-group="layout" title="flex justify-between gap-8-24" aria-pressed="false">Flex row</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="pg-panel radius-16 overflow-hidden" aria-label="Preview">
+    <div class="pg-panel__head flex flex-wrap justify-between align-center gap-12-16 px-12 px-md-24 py-12 py-md-14">
+      <div class="grid cols-4 gap-6 gap-md-8 w-100% w-md-auto" role="group" aria-label="Preview width presets">
+        <button type="button" class="pg-chip inline-flex justify-center align-center gap-6 px-4 px-md-10 py-7 radius-8 mono fs-13 fw-bold" data-width="375" aria-pressed="false" aria-label="Phone, 375 pixels"><svg class="icon w-16 h-16 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>375</button>
+        <button type="button" class="pg-chip inline-flex justify-center align-center gap-6 px-4 px-md-10 py-7 radius-8 mono fs-13 fw-bold" data-width="768" aria-pressed="false" aria-label="Tablet, 768 pixels"><svg class="icon w-16 h-16 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>768</button>
+        <button type="button" class="pg-chip inline-flex justify-center align-center gap-6 px-4 px-md-10 py-7 radius-8 mono fs-13 fw-bold" data-width="1280" aria-pressed="false" aria-label="Laptop, 1280 pixels"><svg class="icon w-16 h-16 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>1280</button>
+        <button type="button" class="pg-chip inline-flex justify-center align-center gap-6 px-4 px-md-10 py-7 radius-8 mono fs-13 fw-bold" data-width="1440" aria-pressed="false" aria-label="Desktop, 1440 pixels"><svg class="icon w-16 h-16 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>1440</button>
+      </div>
+      <p class="flex align-center gap-10 minw-0 mono fs-13 fw-semibold lh-1.5">
+        <span id="pg-readout-w" class="pg-readout-w shrink-0 px-9 py-4 radius-6 fw-bold">880px</span>
+        <svg class="icon w-16 h-16 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <span id="pg-readout-v" class="minw-0"></span>
+      </p>
+    </div>
+
+    <div class="pg-stage stack-10 p-12 p-md-24">
+      <div id="pg-dim" class="pg-dim mono fs-11 fw-bold text-center" aria-hidden="true"><span id="pg-dim-label">880px</span></div>
+      <div id="pg-area">
+        <div id="pg-viewport" class="pg-viewport">
+          <iframe id="pg-frame" title="Preview of your classes" sandbox="" tabindex="-1"></iframe>
+        </div>
+      </div>
+      <div id="pg-slider" class="pg-slider">
+        <input id="pg-width" type="range" min="320" max="1440" step="1" value="880" aria-label="Preview width">
+        <div id="pg-ticks" class="pg-ticks mono fs-10" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="pg-range flex flex-wrap justify-between align-center gap-10-16 px-12 px-md-24 py-12">
+      <div class="flex flex-wrap align-center gap-8">
+        <span class="fs-12 fw-900 ls-8">CLAMP RANGE</span>
+        <input id="pg-vpmin" class="pg-num mono fs-14 fw-bold w-72 px-10 py-5 radius-8" type="number" min="1" max="10000" step="1" value="320" inputmode="numeric" aria-label="Clamp range start, in pixels">
+        <span class="mono fw-bold" aria-hidden="true">–</span>
+        <input id="pg-vpmax" class="pg-num mono fs-14 fw-bold w-72 px-10 py-5 radius-8" type="number" min="1" max="10000" step="1" value="1440" inputmode="numeric" aria-label="Clamp range end, in pixels">
+        <span class="muted mono fs-13">px</span>
+        <button type="button" id="pg-reset" class="pg-reset p-0 fs-13 fw-bold" hidden>Reset</button>
+      </div>
+      <div class="flex flex-wrap align-center gap-6 gap-md-20 fs-13">
+        <p><span class="muted">Project-wide:</span> <code>dopamine.config.json</code></p>
+        <p><span class="muted">Per class:</span> <code>fs-16-48--375-1920</code></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid cols-1 cols-lg-3.2 gap-24 align-start">
+    <section class="pg-css radius-16 overflow-hidden" aria-labelledby="pg-css-title">
+      <div class="pg-css__head flex justify-between align-center gap-12 px-16 px-md-24 py-12">
+        <h2 id="pg-css-title" class="fs-12 fw-900 ls-8">COMPILED CSS</h2>
+        <button type="button" id="pg-copy-css" class="pg-copy inline-flex align-center gap-6 px-10 py-6 radius-8 fs-12 fw-900 ls-4" data-copy="">
+          <svg class="icon icon--copy w-14 h-14 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg class="icon icon--check w-14 h-14 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          COPY
+        </button>
+      </div>
+      <pre class="px-16 px-md-24 pt-16 pb-24"><code id="pg-css" class="fs-13 lh-1.6"></code></pre>
+    </section>
+
+    <section class="pg-curve radius-16 p-16 p-md-24" aria-labelledby="pg-curve-title">
+      <h2 id="pg-curve-title" class="fs-12 fw-900 ls-8 mb-14">VALUE ACROSS SCREEN WIDTHS</h2>
+      <svg id="pg-curve" class="pg-curve__svg block w-100%" role="img" aria-label="No values to plot"></svg>
+      <p id="pg-curve-note" class="muted fs-13 lh-1.45 mt-14"></p>
+    </section>
+  </div>
+
+</main>
+
+<section class="band--yellow">
+  <div class="container-1296 px-16-48 py-40-64 flex flex-wrap justify-between align-center gap-24-48">
+    <div class="maxw-640">
+      <h2 class="fs-28-44 fw-900 lh-1.1 ls-n2 mb-12">Use it in your project.</h2>
+      <p class="muted fs-16-18 lh-1.5">The CLI scans your templates and compiles only the classes you use.</p>
+    </div>
+    <div class="flex flex-wrap align-center gap-12-16">
+      <div class="cmd inline-flex align-center gap-12 px-20 py-14 radius-12 fs-14-15">
+        <span class="cmd__prompt">$</span>
+        <code class="p-0 fw-500">npm i -D dopamine-fluid</code>
+        <button type="button" class="cmd__copy inline-flex p-0" data-copy="npm i -D dopamine-fluid" aria-label="Copy install command"><svg class="icon icon--copy w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon icon--check w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+      </div>
+      <a href="index.html#docs" class="btn inline-flex align-center gap-8 px-24 py-14 radius-12 fs-14-15 fw-900 ls-2">Read the docs <svg class="icon w-18 h-18 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="docs-footer">
+  <div class="container-1296 px-16-48 py-32-48">
+    <div class="flex flex-wrap justify-between align-end gap-16-32">
+      <p class="docs-footer__brand fs-28-44 fw-900 lh-1 ls-n3">DOPAMINE FLUID</p>
+      <nav class="flex flex-wrap gap-16-24 fs-14 fw-bold" aria-label="Footer">
+        <a href="https://github.com/panfotis/dopamine-fluid-css">GitHub</a>
+        <a href="https://www.npmjs.com/package/dopamine-fluid">npm</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/panfotis/dopamine-fluid-css/blob/main/starter/AGENTS.md">AGENTS.md</a>
+      </nav>
+    </div>
+    <p class="docs-footer__credit fs-12-14 mt-24-32">&copy; 2026 Dopamine Fluid. Created and maintained by <a href="https://github.com/panfotis" rel="author">Fotis Panokis</a> (<a href="https://www.fotispan.gr/" rel="author">fotispan.gr</a>). MIT licensed.</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn || !navigator.clipboard) return;
+    navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+      btn.classList.add('is-copied');
+      setTimeout(function () { btn.classList.remove('is-copied'); }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
